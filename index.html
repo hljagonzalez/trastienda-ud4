@@ -31,7 +31,8 @@
           <path d="m21 21-4.3-4.3" />
         </svg>
       </button>
-      <button type="button" aria-label="Abrir menú">
+      <!-- En el <header>: el botón hamburguesa apunta al id del menú lateral -->
+      <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
         <svg
           class="icon"
           viewBox="0 0 24 24"
@@ -127,7 +128,12 @@
           </h3>
           <p class="card-author">Eva García Sáenz de Urturi</p>
           <p class="card-price">20,90 €</p>
-          <button type="button">Añadir a la cesta</button>
+          <button
+            type="button"
+            onclick="document.querySelector('#modal-cesta').showModal()"
+          >
+            Añadir a la cesta
+          </button>
         </article>
 
         <article class="card">
@@ -142,7 +148,12 @@
           <h3 class="card-title"><a href="detalle.html">La hija del mar</a></h3>
           <p class="card-author">Carmen Mola</p>
           <p class="card-price">19,90 €</p>
-          <button type="button">Añadir a la cesta</button>
+          <button
+            type="button"
+            onclick="document.querySelector('#modal-cesta').showModal()"
+          >
+            Añadir a la cesta
+          </button>
         </article>
 
         <article class="card">
@@ -158,7 +169,12 @@
           </h3>
           <p class="card-author">Alex Michaelides</p>
           <p class="card-price">19,90 €</p>
-          <button type="button">Añadir a la cesta</button>
+          <button
+            type="button"
+            onclick="document.querySelector('#modal-cesta').showModal()"
+          >
+            Añadir a la cesta
+          </button>
         </article>
       </section>
     </main>
@@ -171,5 +187,32 @@
         <li><a href="perfil.html">Perfil</a></li>
       </ul>
     </nav>
+    <!-- El panel lateral: oculto por defecto hasta que se activa -->
+    <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+      <button
+        type="button"
+        popovertarget="menu-drawer"
+        popovertargetaction="hide"
+        aria-label="Cerrar menú"
+      >
+        ✕
+      </button>
+      <p>La Trastienda</p>
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="explorar.html">Explorar</a></li>
+        <li><a href="carrito.html">Cesta</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+      </ul>
+    </aside>
+    <!-- Ventana modal: oculta por defecto hasta que se activa -->
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+      <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+      <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+      <a href="carrito.html">Ir a la cesta</a>
+      <form method="dialog">
+        <button type="submit">Seguir comprando</button>
+      </form>
+    </dialog>
   </body>
 </html>
