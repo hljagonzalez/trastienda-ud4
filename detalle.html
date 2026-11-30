@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El silencio de la ciudad blanca · La Trastienda</title>
+    <!-- Fuentes de Google Fonts: Inter y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html" aria-label="Volver al inicio">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </a>
+      <a href="index.html">La Trastienda</a>
+    </header>
+
+    <main>
+      <article class="book-detail">
+        <div class="book-cover-wrap">
+          <span class="badge badge--featured">Más vendido</span>
+          <img
+            class="card-cover"
+            src="img/silencio-ciudad-blanca.svg"
+            alt="Portada de El silencio de la ciudad blanca"
+            width="200"
+            height="300"
+          />
+        </div>
+
+        <h1>El silencio de la ciudad blanca</h1>
+        <p class="book-author">Eva García Sáenz de Urturi</p>
+        <p class="book-price">20,90 €</p>
+
+        <button
+          type="button"
+          class="btn-primary"
+          commandfor="modal-cesta"
+          command="show-modal"
+        >
+          Añadir a la cesta
+        </button>
+
+        <section class="book-synopsis">
+          <h2>Sinopsis</h2>
+          <p>
+            Tasio Ortiz de Zárate, el brillante arqueólogo condenado por los
+            extraños crímenes que aterrorizaron la tranquila ciudad de Vitoria
+            hace veinte años, está a punto de salir de prisión en su primer
+            permiso cuando los asesinatos vuelven a repetirse siguiendo el mismo
+            ritual.
+          </p>
+          <p>
+            El inspector Unai López de Ayala, experto en perfiles criminales,
+            deberá enfrentarse a un asesino que conoce cada paso de la
+            investigación y que golpea lugares emblemáticos de la ciudad antes
+            de que se cumpla la siguiente fecha señalada.
+          </p>
+        </section>
+
+        <section>
+          <h2>Ficha técnica</h2>
+          <ul class="book-specs">
+            <li><strong>ISBN:</strong> 978-84-08-15416-7</li>
+            <li><strong>Páginas:</strong> 480</li>
+            <li><strong>Editorial:</strong> Planeta</li>
+            <li><strong>Encuadernación:</strong> Tapa dura</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <!-- Ventana modal de confirmación al añadir a la cesta -->
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+      <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+      <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+      <a href="carrito.html">Ir a la cesta</a>
+      <form method="dialog">
+        <button type="submit">Seguir comprando</button>
+      </form>
+    </dialog>
+  </body>
+</html>

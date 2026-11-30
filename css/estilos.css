@@ -199,14 +199,6 @@ nav {
     box-shadow: var(--shadow-md);
   }
 
-  .card-cover {
-    width: 120px;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    object-position: center top;
-    background-color: var(--color-neutral-100);
-  }
-
   .card-title {
     color: var(--text-main);
 
@@ -227,52 +219,70 @@ nav {
     color: var(--brand);
   }
 
-  button {
-    font-size: var(--text-sm);
-    background-color: var(--brand);
-    color: #ffffff;
-    border: none;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    display: inline-block;
-    padding: 0.75rem 1rem; /*padding vertical y horizontal que garantice un área táctil mínima de 44 px de altura para dedos en móviles*/
-    min-height: 44px;
-
-    &:hover {
-      background-color: var(--brand-hover);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-  }
-
-  .badge {
-    font-size: var(--text-xs);
-    background-image: linear-gradient(
-      to right,
-      var(--color-accent-oklch),
-      var(--brand)
-    );
-    color: #ffffff;
-    border-radius: 9999px; /* Pill shape */
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    margin-block-end: 0.5rem;
-    position: absolute;
-    inset-inline-start: 0.75rem;
-    inset-block-start: 0.75rem;
-    z-index: 1;
-
-    &:empty {
-      display: none;
-    }
-  }
-
   &:has(.badge:not(:empty)) {
     border-color: var(--brand);
   }
+}
+
+.card-cover {
+  width: 120px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+}
+
+.card button,
+.btn-primary {
+  font-size: var(--text-sm);
+  background-color: var(--brand);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.75rem 1rem; /*padding vertical y horizontal que garantice un área táctil mínima de 44 px de altura para dedos en móviles*/
+  min-height: 44px;
+
+  &:hover {
+    background-color: var(--brand-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.badge {
+  font-size: var(--text-xs);
+  background-image: linear-gradient(
+    to right,
+    var(--color-accent-oklch),
+    var(--brand)
+  );
+  color: #ffffff;
+  border-radius: 9999px; /* Pill shape */
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-start: 0.75rem;
+  z-index: 1;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.badge--featured::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-end: 0.4rem;
+  border-radius: 50%;
+  background-color: currentColor;
 }
 
 h2 + .card {
@@ -342,4 +352,67 @@ button[aria-label] {
   &::backdrop {
     background-color: var(--bg-backdrop);
   }
+}
+
+/* ==========================================================================
+   7. Ficha de libro (.book-detail) y pseudoelementos (S9)
+   ========================================================================== */
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
+}
+
+section > h2 {
+  &::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-block-start: 0.35rem;
+    background-color: var(--brand);
+    border-radius: 9999px;
+  }
+}
+
+.book-detail {
+  .book-cover-wrap {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin-block: 1rem;
+  }
+
+  .card-cover {
+    width: 200px;
+  }
+
+  .book-author {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .book-price {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--brand);
+  }
+}
+
+.book-synopsis {
+  max-width: 65ch;
+
+  & > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 0.9;
+    float: left;
+    margin-inline-end: 0.5rem;
+    color: var(--brand);
+  }
+}
+
+.book-specs li::marker {
+  color: var(--brand);
+  font-weight: 700;
 }
